@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户激活码管理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-section {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .add-customer {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .select-field {
+            padding: 12px 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #faad14 0%, #d48806 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+            color: white;
+        }
+
+        .customer-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .customer-table th,
+        .customer-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .customer-table th {
+            background: #F8F9FF;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .customer-table tr:hover {
+            background: #F8F9FF;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-unused {
+            background: #F6FFED;
+            color: #52c41a;
+        }
+
+        .status-used {
+            background: #F0F0F0;
+            color: #8F8F94;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .generate-section {
+            background: #F8F9FF;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .generate-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .generate-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .generated-codes {
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .code-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #F8F9FF;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .code-text {
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .template-section {
+            background: #FFF7E6;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .template-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .template-content {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1 class="header-title">🏪 客户激活码管理系统</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalCustomers">0</div>
+                    <div class="stat-label">总客户数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="unusedCodes">0</div>
+                    <div class="stat-label">未使用激活码</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="usedCodes">0</div>
+                    <div class="stat-label">已使用激活码</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-section">
+            <h2 class="section-title">🎁 生成激活码</h2>
+            <div class="generate-section">
+                <div class="generate-form">
+                    <input type="number" class="input-field" id="generateCount" value="5" min="1" max="50" placeholder="生成数量">
+                    <select class="select-field" id="generateType">
+                        <option value="month">月卡 (30天)</option>
+                        <option value="quarter">季卡 (90天)</option>
+                        <option value="year">年卡 (365天)</option>
+                        <option value="permanent">永久卡</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="generateCodes()">生成激活码</button>
+                </div>
+                <div class="generated-codes" id="generatedCodes" style="display: none;">
+                    <h3 style="margin-bottom: 12px; color: #333;">新生成的激活码：</h3>
+                    <div id="codesList"></div>
+                </div>
+            </div>
+
+            <h2 class="section-title">👤 添加客户</h2>
+            <div class="add-customer">
+                <input type="text" class="input-field" id="customerName" placeholder="客户姓名">
+                <input type="text" class="input-field" id="customerContact" placeholder="联系方式（微信/手机号）">
+                <select class="select-field" id="customerPackage">
+                    <option value="month">月卡 (9.9元)</option>
+                    <option value="quarter">季卡 (19.9元)</option>
+                    <option value="year">年卡 (49.9元)</option>
+                    <option value="permanent">永久卡 (99元)</option>
+                </select>
+                <input type="text" class="input-field" id="activationCode" placeholder="激活码（可选）">
+                <button class="btn btn-success" onclick="addCustomer()">添加客户</button>
+            </div>
+
+            <h2 class="section-title">📋 客户列表</h2>
+            <div style="overflow-x: auto;">
+                <table class="customer-table">
+                    <thead>
+                        <tr>
+                            <th>客户姓名</th>
+                            <th>联系方式</th>
+                            <th>购买套餐</th>
+                            <th>激活码</th>
+                            <th>购买日期</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <tr>
+                            <td colspan="7" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 消息模板 -->
+            <div class="template-section">
+                <h3 class="template-title">💬 发送消息模板</h3>
+                <div class="template-content" id="messageTemplate">
+您好！感谢您的购买家电维修助手会员！
+
+您的激活码：{{CODE}}
+套餐：{{PACKAGE}}
+有效期：{{DURATION}}
+
+使用方法：
+1. 打开家电维修助手小程序
+2. 点击"我的"
+3. 点击"激活高级版"
+4. 输入激活码
+5. 点击"立即激活"
+
+如有问题，请随时联系我！
+微信：429775422
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API 基础地址
+        const API_BASE = '/api';
+
+        // 套餐配置
+        const packageTypes = {
+            month: { name: '月卡', price: '9.9元', duration: '30天', expiresDays: 30 },
+            quarter: { name: '季卡', price: '19.9元', duration: '90天', expiresDays: 90 },
+            year: { name: '年卡', price: '49.9元', duration: '365天', expiresDays: 365 },
+            permanent: { name: '永久卡', price: '99元', duration: '永久有效', expiresDays: 36500 }
+        };
+
+        // 本地缓存
+        let localGeneratedCodes = [];
+
+        // 初始化
+        async function init() {
+            await loadStats();
+            await loadCustomers();
+        }
+
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_BASE}/activation/stats`);
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('totalCustomers').textContent = data.stats.total;
+                    document.getElementById('unusedCodes').textContent = data.stats.unused;
+                    document.getElementById('usedCodes').textContent = data.stats.used;
+                }
+            } catch (error) {
+                console.error('加载统计数据失败:', error);
+            }
+        }
+
+        // 加载客户列表
+        async function loadCustomers() {
+            try {
+                const res = await fetch(`${API_BASE}/customer/list`);
+                const data = await res.json();
+                if (data.success) {
+                    renderCustomerTable(data.customers);
+                }
+            } catch (error) {
+                console.error('加载客户列表失败:', error);
+                document.getElementById('customerTableBody').innerHTML = 
+                    '<tr><td colspan="7" class="loading" style="color: #ff4d4f;">加载失败，请刷新重试</td></tr>';
+            }
+        }
+
+        // 生成激活码
+        async function generateCodes() {
+            const count = parseInt(document.getElementById('generateCount').value);
+            const type = document.getElementById('generateType').value;
+            const pkg = packageTypes[type];
+
+            try {
+                const res = await fetch(`${API_BASE}/activation/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        count,
+                        type,
+                        expiresDays: pkg.expiresDays
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    localGeneratedCodes = data.codes.map(code => ({ code, assigned: false }));
+                    showGeneratedCodes(data.codes);
+                    await loadStats();
+                    alert(`成功生成 ${data.codes.length} 个激活码！`);
+                } else {
+                    alert(data.message || '生成失败');
+                }
+            } catch (error) {
+                console.error('生成激活码失败:', error);
+                alert('生成激活码失败，请检查服务器是否启动');
+            }
+        }
+
+        // 显示生成的激活码
+        function showGeneratedCodes(codes) {
+            const container = document.getElementById('generatedCodes');
+            const list = document.getElementById('codesList');
+            container.style.display = 'block';
+            list.innerHTML = codes.map(code => `
+                <div class="code-item">
+                    <span class="code-text">${code}</span>
+                    <button class="btn btn-primary btn-sm" onclick="copyCode('${code}')">复制</button>
+                </div>
+            `).join('');
+        }
+
+        // 复制激活码
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                alert('激活码已复制！');
+            });
+        }
+
+        // 添加客户
+        async function addCustomer() {
+            const name = document.getElementById('customerName').value.trim();
+            const contact = document.getElementById('customerContact').value.trim();
+            const packageType = document.getElementById('customerPackage').value;
+            let code = document.getElementById('activationCode').value.trim();
+
+            if (!name || !contact) {
+                alert('请填写客户姓名和联系方式！');
+                return;
+            }
+
+            // 如果没有输入激活码，从本地生成的码中分配
+            if (!code && localGeneratedCodes.length > 0) {
+                const unassigned = localGeneratedCodes.find(c => !c.assigned);
+                if (unassigned) {
+                    code = unassigned.code;
+                    unassigned.assigned = true;
+                }
+            }
+
+            // 如果还没有，生成一个
+            if (!code) {
+                code = generateSingleCode();
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/customer/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        contact,
+                        package: packageType,
+                        code
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    // 清空表单
+                    document.getElementById('customerName').value = '';
+                    document.getElementById('customerContact').value = '';
+                    document.getElementById('activationCode').value = '';
+
+                    // 显示消息模板
+                    showMessageTemplate({ ...data.customer, package: packageType });
+
+                    await loadCustomers();
+                    await loadStats();
+                } else {
+                    alert(data.message || '添加失败');
+                }
+            } catch (error) {
+                console.error('添加客户失败:', error);
+                alert('添加客户失败，请检查服务器是否启动');
+            }
+        }
+
+        // 生成单个激活码
+        function generateSingleCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                if (i > 0) code += '-';
+                for (let j = 0; j < 4; j++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+            }
+            return code;
+        }
+
+        // 显示消息模板
+        function showMessageTemplate(customer) {
+            const pkg = packageTypes[customer.package];
+            const template = document.getElementById('messageTemplate');
+            template.textContent = `您好！感谢您购买家电维修助手${pkg.name}！
+
+您的激活码：${customer.code}
+套餐：${pkg.name}
+价格：${pkg.price}
+有效期：${pkg.duration}
+
+使用方法：
+1. 打开家电维修助手小程序
+2. 点击"我的"
+3. 点击"激活高级版"
+4. 输入激活码
+5. 点击"立即激活"
+
+如有问题，请随时联系我！
+微信：429775422`;
+        }
+
+        // 渲染客户表格
+        function renderCustomerTable(customers) {
+            const tbody = document.getElementById('customerTableBody');
+            
+            if (customers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="loading">暂无客户数据</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = customers.map(customer => `
+                <tr>
+                    <td>${customer.name}</td>
+                    <td>${customer.contact}</td>
+                    <td>${packageTypes[customer.package]?.name || customer.package}</td>
+                    <td style="font-family: monospace; font-weight: bold; color: #667eea;">${customer.code || '-'}</td>
+                    <td>${customer.purchaseDate}</td>
+                    <td>
+                        <span class="status-badge ${customer.status === 'used' ? 'status-used' : 'status-unused'}">
+                            ${customer.status === 'used' ? '已使用' : '未使用'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            ${customer.code ? `<button class="btn btn-primary btn-sm" onclick="copyCode('${customer.code}')">复制</button>` : ''}
+                            <button class="btn btn-warning btn-sm" onclick="toggleStatus(${customer.id}, '${customer.status}')">${customer.status === 'used' ? '重置' : '标记使用'}</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCustomer(${customer.id})">删除</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 切换状态
+        async function toggleStatus(id, currentStatus) {
+            const newStatus = currentStatus === 'used' ? 'unused' : 'used';
+            try {
+                const res = await fetch(`${API_BASE}/customer/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    await loadCustomers();
+                    await loadStats();
+                }
+            } catch (error) {
+                console.error('更新状态失败:', error);
+            }
+        }
+
+        // 删除客户
+        async function deleteCustomer(id) {
+            if (confirm('确定要删除这个客户吗？')) {
+                try {
+                    const res = await fetch(`${API_BASE}/customer/${id}`, {
+                        method: 'DELETE'
+                    });
+
+                    const data = await res.json();
+                    if (data.success) {
+                        await loadCustomers();
+                        await loadStats();
+                    }
+                } catch (error) {
+                    console.error('删除客户失败:', error);
+                }
+            }
+        }
+
+        // 页面加载时初始化
+        init();
+    </script>
+</body>
+</html>

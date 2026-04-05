@@ -1,0 +1,75 @@
+{
+  "activationCodes": [
+    {
+      "code": "G4ES-SLNB-6ZNF-9LWQ",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:22.401Z",
+      "expiresAt": "2026-05-05T06:01:22.401Z"
+    },
+    {
+      "code": "TF7M-REYZ-CY6V-F9A7",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:22.401Z",
+      "expiresAt": "2026-05-05T06:01:22.401Z"
+    },
+    {
+      "code": "QZE4-XVGN-SJ9B-TPEH",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:22.401Z",
+      "expiresAt": "2026-05-05T06:01:22.401Z"
+    },
+    {
+      "code": "34Y2-ZVXY-49L2-5HJJ",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:22.401Z",
+      "expiresAt": "2026-05-05T06:01:22.401Z"
+    },
+    {
+      "code": "G6BN-NW8X-6NCQ-5MP7",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:22.401Z",
+      "expiresAt": "2026-05-05T06:01:22.401Z"
+    },
+    {
+      "code": "VLRE-L6N6-2SPN-5J8S",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:18.310Z",
+      "expiresAt": "2026-05-05T06:01:18.310Z"
+    },
+    {
+      "code": "LRRZ-2AE8-9GEP-CMSY",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:18.310Z",
+      "expiresAt": "2026-05-05T06:01:18.310Z"
+    },
+    {
+      "code": "7HDG-97W8-EHPG-7FGL",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:18.310Z",
+      "expiresAt": "2026-05-05T06:01:18.310Z"
+    },
+    {
+      "code": "4WCN-DB3N-MCL6-JUET",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:18.310Z",
+      "expiresAt": "2026-05-05T06:01:18.310Z"
+    },
+    {
+      "code": "D23F-Y55S-KXE4-EXHU",
+      "type": "month",
+      "used": false,
+      "createdAt": "2026-04-05T06:01:18.310Z",
+      "expiresAt": "2026-05-05T06:01:18.310Z"
+    }
+  ],
+  "customers": []
+}
